@@ -1,0 +1,100 @@
+{
+  "target": "E:\\d\\anatomy-plugin\\skill\\anatomy\\workshop\\anatomy-viewer\\examples\\spring-check-valve\\index.html",
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "isolated single HTML loads with viewer ready",
+      "ok": true,
+      "details": {
+        "parts": 7,
+        "isolated": true
+      }
+    },
+    {
+      "name": "initial persistent labels are zero and explanation hidden",
+      "ok": true,
+      "details": {
+        "labels": 0,
+        "infoHidden": true
+      }
+    },
+    {
+      "name": "at least one real painted part can be hit in the iframe",
+      "ok": true,
+      "details": {
+        "visibleId": "body",
+        "visibleParts": [
+          "body",
+          "inlet",
+          "outlet",
+          "seat",
+          "poppet",
+          "spring",
+          "bonnet"
+        ]
+      }
+    },
+    {
+      "name": "hover on real SVG shows exactly one leader name, no info block",
+      "ok": true,
+      "details": {
+        "hovered": "body",
+        "labels": 1,
+        "text": "01阀体Valve Body",
+        "lines": 1,
+        "infoHidden": true
+      }
+    },
+    {
+      "name": "click opens five explanation sections beside part without overlap",
+      "ok": true,
+      "details": {
+        "selected": "body",
+        "title": "阀体",
+        "sections": 5,
+        "labels": 0,
+        "lines": 1,
+        "infoHidden": false,
+        "overlap": 0
+      }
+    },
+    {
+      "name": "check screenshots were written",
+      "ok": true
+    },
+    {
+      "name": "clicking empty canvas clears selection and explanation",
+      "ok": true,
+      "details": {
+        "selected": null,
+        "infoHidden": true
+      }
+    },
+    {
+      "name": "100% exploded view keeps zero persistent labels",
+      "ok": true,
+      "details": {
+        "explosion": 1,
+        "slider": "100",
+        "labels": 0,
+        "infoHidden": true
+      }
+    },
+    {
+      "name": "main browser console clean",
+      "ok": true,
+      "details": "console: clean"
+    },
+    {
+      "name": "mobile 390px has no horizontal overflow",
+      "ok": true,
+      "details": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "overflow": false,
+        "ready": true
+      }
+    }
+  ]
+}

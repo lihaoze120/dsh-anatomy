@@ -1,0 +1,33 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="anw-top" x1="8" y1="5" x2="27" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BE5DB"/>
+      <stop offset="1" stop-color="#42B5C1"/>
+    </linearGradient>
+    <linearGradient id="anw-left" x1="6" y1="12" x2="17" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4B9CE9"/>
+      <stop offset="1" stop-color="#286BC4"/>
+    </linearGradient>
+    <linearGradient id="anw-right" x1="20" y1="14" x2="31" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D65B6"/>
+      <stop offset="1" stop-color="#193E7D"/>
+    </linearGradient>
+    <radialGradient id="anw-core" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(23.3 19.4) rotate(58) scale(5)">
+      <stop stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#F59A3C"/>
+    </radialGradient>
+  </defs>
+  <path d="M18 3.2 31.2 10.4 18 17.6 4.8 10.4 18 3.2Z" fill="url(#anw-top)"/>
+  <path d="M4.8 10.4 18 17.6V32.2L4.8 25V10.4Z" fill="url(#anw-left)"/>
+  <path d="M18 17.6 31.2 10.4V25L18 32.2V17.6Z" fill="url(#anw-right)"/>
+  <path d="M18 4.15 6.35 10.48 18 16.81 29.65 10.48 18 4.15Z" stroke="#D9FBF5" stroke-opacity=".48" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M6.35 24.85 18 31.15V17.6" stroke="#B7DCFF" stroke-opacity=".3" stroke-width=".65" stroke-linejoin="round"/>
+  <circle cx="24.15" cy="20.4" r="5.05" fill="#112944" stroke="#8DE6E0" stroke-width="1.05"/>
+  <g stroke="#FFCC66" stroke-width="1.45" stroke-linecap="round">
+    <path d="M24.15 16.75v1.05M24.15 23v1.05M20.5 20.4h1.05M26.75 20.4h1.05M21.57 17.82l.75.75M25.98 22.23l.75.75M26.73 17.82l-.75.75M22.32 22.23l-.75.75"/>
+  </g>
+  <circle cx="24.15" cy="20.4" r="2.35" fill="url(#anw-core)"/>
+  <circle cx="24.15" cy="20.4" r=".95" fill="#183659"/>
+  <circle cx="9.2" cy="12.5" r=".55" fill="#D5F2FF" fill-opacity=".72"/>
+  <circle cx="9.2" cy="20.7" r=".55" fill="#D5F2FF" fill-opacity=".45"/>
+</svg>

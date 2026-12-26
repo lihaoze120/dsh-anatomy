@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__VIEW_TITLE__</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <header class="brand">
+      <span class="eyebrow">__VIEW_EYEBROW__</span>
+      <h1>__VIEW_BRAND__</h1>
+      <p>__VIEW_SUBTITLE__</p>
+    </header>
+    <section class="side-block">
+      <span class="kicker">VIEW</span>
+      <div class="view-switch">
+        <button id="assemblyBtn" class="view-btn active" type="button">装配</button>
+        <button id="explodedBtn" class="view-btn" type="button">爆炸</button>
+      </div>
+      <label class="explode-range" for="explodeSlider">
+        <span>ASSEMBLY</span><output id="explodeOut">0%</output><span>EXPLODED</span>
+        <input id="explodeSlider" type="range" min="0" max="100" step="1" value="0">
+      </label>
+    </section>
+    <section class="side-block">
+      <span class="kicker">SYSTEM</span>
+      <div class="system-filter"></div>
+    </section>
+    <section id="demoBlock" class="side-block actions">
+      <span class="kicker">DEMO</span>
+      <button id="demoBtn" class="side-action" type="button">▶ 演示</button>
+      <button id="resetDemo" class="side-action muted" type="button">↺ 复位</button>
+    </section>
+    <section class="side-block flow">
+      <span class="kicker">WORKFLOW</span>
+      <div id="flowSteps" class="flow-list"></div>
+      <p id="flowNote" class="flow-note">__FLOW_NOTE__</p>
+    </section>
+    <div id="sideStatus" class="side-status">就绪 · 悬停查看结构</div>
+  </aside>
+  <main class="canvas-area">
+    <div id="chamber" class="chamber">
+      <iframe id="machine" title="__MACHINE_TITLE__"></iframe>
+      <div id="calloutLayer" class="callout-layer" aria-hidden="true"></div>
+      <article id="infoFloat" class="info-float" hidden></article>
+      <div id="loading" class="loading">__LOADING_TEXT__</div>
+    </div>
+  </main>
+</div>
+<script>/*__VIEWER__*/</script>
+</body>
+</html>

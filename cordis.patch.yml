@@ -1,0 +1,5 @@
+# Anatomy 工坊：一个 bundle 同时提供代理技能、发布工具与原生展廊。
+- insert:
+    - id: anatomy
+      name: '@local/dsh-anatomy'
+      config: {}

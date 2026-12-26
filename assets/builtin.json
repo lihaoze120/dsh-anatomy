@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dial-indicator",
+    "kind": "svg",
+    "title": { "zh": "拨盘指示器", "en": "Dial indicator" },
+    "summary": {
+      "zh": "千分表压在三个不同高度的量块上。左右移动滑架，测杆、指针和读数会一起变化——每个数字都来自同一套几何模型。",
+      "en": "A dial gauge rests on three gauge blocks of different heights. Slide the carriage and watch the plunger, needle and readout move together from one geometric model."
+    },
+    "variants": { "light": "examples/dial-indicator/dial-indicator-light.html", "dark": "examples/dial-indicator/dial-indicator.html" },
+    "previews": { "light": "dial-indicator-light.png", "dark": "dial-indicator-dark.png" }
+  },
+  {
+    "id": "desk-computer",
+    "kind": "svg",
+    "title": { "zh": "桌面电脑", "en": "Desk computer" },
+    "summary": {
+      "zh": "一台 1984 年风格的桌面电脑。在键盘上输入，字符会出现在显像管里；关机时，画面收成一条线和一个光点。",
+      "en": "A 1984-style desk computer. Type on the keyboard and the characters appear on the CRT; switch it off and the picture collapses to a line and a dot."
+    },
+    "variants": { "light": "examples/desk-computer/desk-computer-light.html", "dark": "examples/desk-computer/desk-computer.html" },
+    "previews": { "light": "desk-computer-light.png", "dark": "desk-computer-dark.png" }
+  },
+  {
+    "id": "arcade-cabinet",
+    "kind": "svg",
+    "title": { "zh": "街机柜", "en": "Arcade cabinet" },
+    "summary": {
+      "zh": "侧板已经拆下。投一枚硬币，看它沿币道滚落、触发开关、点亮主板，再让显像管逐渐暖起来。",
+      "en": "The side panel is off. Drop a quarter and follow it down the coin chute, through the switch and into a waking cathode-ray tube."
+    },
+    "variants": { "light": "examples/arcade-cabinet/arcade-cabinet-light.html", "dark": "examples/arcade-cabinet/arcade-cabinet.html" },
+    "previews": { "light": "arcade-cabinet-light.png", "dark": "arcade-cabinet-dark.png" }
+  },
+  {
+    "id": "raptor-engine",
+    "kind": "svg-webgl",
+    "title": { "zh": "猛禽发动机试车台", "en": "Raptor 2 test stand" },
+    "summary": {
+      "zh": "悬在试车台里的猛禽 2 发动机。悬停可把它拆成 11 个组件；WebGL 尾焰、激波、水花和蒸汽沿着同一台等轴测相机运动。",
+      "en": "A Raptor 2 engine hanging in its test stand. Hover to take it apart into 11 assemblies while a WebGL plume, shock, splash and steam share the isometric camera."
+    },
+    "variants": { "light": "examples/raptor-engine/raptor-engine-light.html", "dark": "examples/raptor-engine/raptor-engine.html" },
+    "previews": { "light": "raptor-engine-light.png", "dark": "raptor-engine-dark.png" }
+  },
+  {
+    "id": "ripple-tank",
+    "kind": "svg-webgl",
+    "title": { "zh": "水波槽", "en": "Ripple tank" },
+    "summary": {
+      "zh": "一台带灯臂和投影屏的学校水波槽。两个振源在水面叠出干涉图样，频率、波峰与纸面的投影焦散一起变化。",
+      "en": "A school ripple tank with a lamp arm and a paper screen. Two dippers make interference patterns while wave peaks and projected caustics change together."
+    },
+    "variants": { "light": "examples/ripple-tank/ripple-tank-light.html", "dark": "examples/ripple-tank/ripple-tank.html" },
+    "previews": { "light": "ripple-tank-light.png", "dark": "ripple-tank-dark.png" }
+  },
+  {
+    "id": "turning-dial",
+    "kind": "3d",
+    "title": { "zh": "转动的密码盘", "en": "Turning dial" },
+    "summary": {
+      "zh": "真正按三维重投影与重着色来转动的密码盘。拖动转盘，小机器人手和它的指尖灯会跟着一起动——3D 模式目前仍是 beta。",
+      "en": "A combination dial re-projected and re-shaded in true 3D. Drag the dial and a small robot hand turns with it; 3D mode is still beta."
+    },
+    "variants": { "light": "examples/turning-dial/turning-dial-light.html", "dark": "examples/turning-dial/turning-dial.html" },
+    "previews": { "light": "turning-dial-light.png", "dark": "turning-dial-dark.png" }
+  }
+]

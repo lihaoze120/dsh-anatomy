@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Anatomy workshop",
+    "description": "Create interactive isometric cutaway explanations in DeepSeek Harness with the Anatomy method, then browse and operate the results in DSH itself. The Anatomy workshop entry in the sidebar opens a Built-in gallery of six runnable figures and My works; both support light and dark variants, reset, search and HTML export. Finished, verified standalone HTML files can be published to the personal library with the anatomy_publish tool; by default it lives at anatomy-library under the DSH user data directory. Publishing only validates and copies files and never runs them. Previews run in a sandbox without DSH same-origin access or external network access. Only standalone HTML is accepted. There is no drawing editor, cloud sync, version history or delete interface; figure quality depends on how the agent follows and verifies the anatomy skill."
+  }
+}

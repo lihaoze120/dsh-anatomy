@@ -1,0 +1,187 @@
+{
+  "galleryLight": {
+    "title": "Anatomy 工坊",
+    "subtitle": "把原理做成一台能亲手摆弄的机器。",
+    "tabs": [
+      "内置展廊6",
+      "我的作品1"
+    ],
+    "cards": [
+      {
+        "title": "拨盘指示器",
+        "image": "/anatomy/assets/previews/dial-indicator-light.png",
+        "summary": 53
+      },
+      {
+        "title": "桌面电脑",
+        "image": "/anatomy/assets/previews/desk-computer-light.png",
+        "summary": 52
+      },
+      {
+        "title": "街机柜",
+        "image": "/anatomy/assets/previews/arcade-cabinet-light.png",
+        "summary": 42
+      },
+      {
+        "title": "猛禽发动机试车台",
+        "image": "/anatomy/assets/previews/raptor-engine-light.png",
+        "summary": 61
+      },
+      {
+        "title": "水波槽",
+        "image": "/anatomy/assets/previews/ripple-tank-light.png",
+        "summary": 48
+      },
+      {
+        "title": "转动的密码盘",
+        "image": "/anatomy/assets/previews/turning-dial-light.png",
+        "summary": 59
+      }
+    ],
+    "overflowX": false,
+    "rootHeight": 1000,
+    "background": "rgb(255, 255, 255)",
+    "qaProblems": []
+  },
+  "search": "水波槽",
+  "accessibility": {
+    "tabsRole": "group",
+    "tabRoles": [
+      null,
+      null
+    ],
+    "tabPressed": [
+      "true",
+      "false"
+    ],
+    "cardLabel": null,
+    "cardLabelledBy": "an-title-builtin-dial-indicator",
+    "descriptionResolves": true,
+    "titleResolves": "拨盘指示器"
+  },
+  "focusAfterOpen": {
+    "scrollTop": 0,
+    "focusClass": "an-detail-title",
+    "focusText": "拨盘指示器"
+  },
+  "detailLight": {
+    "title": "拨盘指示器",
+    "sandbox": "allow-scripts",
+    "frameTitle": "《拨盘指示器》的可交互作品画面",
+    "csp": true,
+    "theme": "light",
+    "themeButtons": [
+      {
+        "text": "浅色",
+        "pressed": "true"
+      },
+      {
+        "text": "深色",
+        "pressed": "false"
+      }
+    ],
+    "actions": [
+      {
+        "text": "重置",
+        "disabled": false
+      },
+      {
+        "text": "导出 HTML",
+        "disabled": false
+      }
+    ]
+  },
+  "detailDark": {
+    "theme": "dark",
+    "darkPalette": true,
+    "csp": true
+  },
+  "reset": {
+    "replaced": true,
+    "oldDetached": true,
+    "status": "已重置，从头再玩一次。"
+  },
+  "export": {
+    "file": "拨盘指示器-dark.html"
+  },
+  "copy": {
+    "button": "已复制",
+    "text": "请使用 anatomy 技能，把内置作品《拨盘指示器》当作工艺与交互方式的参考，为我做一个解释新原理的交互式等轴测图。先和我确认要解释的原理与真实参数；成品做成可独立运行的 HTML，完成验证后用 anatomy_publish 发布到我的作品库。"
+  },
+  "focusAfterBack": {
+    "scrollTop": 17,
+    "expectedScroll": 17,
+    "focusRestored": true,
+    "focusText": "拨盘指示器"
+  },
+  "galleryDark": {
+    "background": "rgb(21, 21, 21)",
+    "images": [
+      "/anatomy/assets/previews/dial-indicator-dark.png",
+      "/anatomy/assets/previews/desk-computer-dark.png",
+      "/anatomy/assets/previews/arcade-cabinet-dark.png",
+      "/anatomy/assets/previews/raptor-engine-dark.png",
+      "/anatomy/assets/previews/ripple-tank-dark.png",
+      "/anatomy/assets/previews/turning-dial-dark.png"
+    ],
+    "overflowX": false
+  },
+  "mine": {
+    "count": 1,
+    "titles": [
+      "验证样机 · 棘轮与棘爪"
+    ],
+    "covers": 1,
+    "images": 0,
+    "tabs": [
+      "内置展廊6",
+      "我的作品1"
+    ]
+  },
+  "personalDetail": {
+    "theme": "dark",
+    "dark": true,
+    "hasCounter": true,
+    "sandbox": "allow-scripts"
+  },
+  "sandboxBefore": {
+    "ownTitle": "棘轮与棘爪 · 验证样机",
+    "hasAdvance": true,
+    "readout": "齿位 00 / 12 · 0°",
+    "origin": "null"
+  },
+  "sandboxAfterAdvance": "齿位 01 / 12 · 30°",
+  "sandboxAfterLift": {
+    "status": "棘爪已抬起 · 转轮可自由回转",
+    "lift": "放下棘爪",
+    "readout": "齿位 01 / 12 · 30°"
+  },
+  "mobileGallery": {
+    "innerWidth": 390,
+    "docWidth": 390,
+    "rootWidth": 390,
+    "gridCols": "362px",
+    "topDirection": "column",
+    "titleFont": "23px"
+  },
+  "mobileDetail": {
+    "previewLeft": 14,
+    "previewRight": 376,
+    "previewWidth": 362,
+    "frameWidth": 360,
+    "docWidth": 390,
+    "innerWidth": 390
+  },
+  "english": {
+    "title": "Anatomy workshop",
+    "tabs": [
+      "Built-in gallery6",
+      "My works1"
+    ],
+    "first": "Dial indicator",
+    "copy": "Copy a creation prompt"
+  },
+  "problems": [],
+  "qaProblems": [],
+  "ok": true
+}
