@@ -1,0 +1,26 @@
+import { PARTS, SYSTEMS, RELATIONS, WORKFLOW } from "./src/parts.en.js";
+export default {
+  pageTitle: "ESPRESSO LAB · Interactive Mechanical Anatomy",
+  eyebrow: "INTERACTIVE MECHANICAL ANATOMY",
+  brand: "ESPRESSO LAB",
+  subtitle: "A working espresso machine, taken apart in your browser.",
+  machineTitle: "Interactive isometric espresso machine anatomy",
+  loadingText: "LOADING MECHANICAL ASSEMBLY…",
+  flowNoteDefault: "Hover to identify a part. Click it to reveal its role beside the structure.",
+  language: "en",
+  machineHtml: "machine/espresso-anatomy.html",
+  parts: "src/parts.en.js",
+  out: "espresso-lab.html",
+  indexOut: "index.html",
+  viewBox: { base: { x: 0, y: 0, w: 860, h: 560 }, expanded: { x: -150, y: -100, w: 1160, h: 800 } },
+  demo: {
+    enabled: true,
+    startId: "brew",
+    resetId: "reset",
+    startLabel: "▶ Brew cycle",
+    stopLabel: "■ Stop demo",
+    resetLabel: "↺ Reset",
+    idleStatus: "Ready · hover to inspect a part",
+    runningStatus: "BREWING · hover to inspect a part",
+  },
+};

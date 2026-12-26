@@ -4,6 +4,7 @@ export default {
   eyebrow: "INTERACTIVE MECHANICAL ANATOMY",
   brand: "CHECK VALVE",
   subtitle: "弹簧止回阀 · 剖面结构解剖",
+  language: "zh",
   machineTitle: "交互式弹簧止回阀剖面结构",
   loadingText: "LOADING VALVE ANATOMY…",
   flowNoteDefault: "悬停查看结构；点击零件，说明会出现在零件旁边。",

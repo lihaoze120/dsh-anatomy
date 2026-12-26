@@ -10,7 +10,7 @@ const escapeHtml = value => String(value ?? "").replace(/&/g, "&amp;").replace(/
 /**
  * Build a self-contained mechanical anatomy viewer.
  * configPath is an ESM module exporting default:
- * { pageTitle, brand, eyebrow, subtitle, machineTitle, loadingText,
+ * { pageTitle, brand, eyebrow, subtitle, machineTitle, loadingText, language: "en"|"zh",
  *   machineHtml: "relative/path.html", parts: "relative/parts.js",
  *   out: "relative/result.html", indexOut?: "relative/index.html",
  *   demo?: {enabled, startId, resetId, ...}, childCss?: "…" }
@@ -26,6 +26,7 @@ export async function buildAnatomyViewer(configPath) {
   const parts = partsModule.PARTS || partsModule.parts;
   if (!Array.isArray(parts) || parts.length === 0) throw new Error("parts module must export a non-empty PARTS array");
   const machineHtml = await readFile(resolve(projectDir, config.machineHtml), "utf8");
+  const language = config.language === "zh" ? "zh" : "en";
   const data = {
     parts,
     systems: partsModule.SYSTEMS || partsModule.systems || [],
@@ -34,9 +35,11 @@ export async function buildAnatomyViewer(configPath) {
     machineHtml,
     viewBox: config.viewBox || null,
     demo: config.demo || { enabled: false },
+    language,
+    ui: config.ui || null,
     childCss: config.childCss || "",
-    flowNoteDefault: config.flowNoteDefault || "悬停查看零件；点击部件，说明会出现在结构旁边。",
-    allLabel: config.allLabel || "全部",
+    flowNoteDefault: config.flowNoteDefault || (language === "zh" ? "悬停查看零件；点击部件，说明会出现在结构旁边。" : "Hover to inspect a part; click it to read the explanation beside the structure."),
+    allLabel: config.allLabel || (language === "zh" ? "全部" : "All"),
   };
   let html = await readFile(resolve(HERE, "template.html"), "utf8");
   const css = await readFile(resolve(HERE, "viewer.css"), "utf8");
@@ -46,10 +49,10 @@ export async function buildAnatomyViewer(configPath) {
     "__VIEW_TITLE__": escapeHtml(config.pageTitle || config.brand || "Mechanical Anatomy"),
     "__VIEW_EYEBROW__": escapeHtml(config.eyebrow || "INTERACTIVE MECHANICAL ANATOMY"),
     "__VIEW_BRAND__": escapeHtml(config.brand || "ANATOMY VIEWER"),
-    "__VIEW_SUBTITLE__": escapeHtml(config.subtitle || "交互式机械结构解剖"),
+    "__VIEW_SUBTITLE__": escapeHtml(config.subtitle || (language === "zh" ? "交互式机械结构解剖" : "Interactive mechanical anatomy")),
     "__MACHINE_TITLE__": escapeHtml(config.machineTitle || "Interactive mechanical anatomy drawing"),
     "__LOADING_TEXT__": escapeHtml(config.loadingText || "LOADING MECHANICAL ASSEMBLY…"),
-    "__FLOW_NOTE__": escapeHtml(config.flowNoteDefault || "悬停查看零件；点击部件，说明会出现在结构旁边。"),
+    "__FLOW_NOTE__": escapeHtml(config.flowNoteDefault || (language === "zh" ? "悬停查看零件；点击部件，说明会出现在结构旁边。" : "Hover to inspect a part; click it to read the explanation beside the structure.")),
     "/*__CSS__*/": () => css,
   };
   for (const [token, value] of Object.entries(replacements)) {

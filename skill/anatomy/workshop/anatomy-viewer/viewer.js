@@ -5,8 +5,21 @@ const SYSTEMS = D.systems || [];
 const WORKFLOW = D.workflow || [];
 const RELATIONS = D.relations || {};
 const PART_BY_ID = Object.fromEntries(PARTS.map(part => [part.id, part]));
-const DEFAULT_FLOW_NOTE = D.flowNoteDefault || "悬停查看零件；点击部件，说明会出现在结构旁边。";
-const DEMO = { enabled: true, startId: "brew", resetId: "reset", startLabel: "▶ 演示", stopLabel: "■ 停止演示", resetLabel: "↺ 复位", idleStatus: "就绪 · 悬停查看结构", runningStatus: "DEMO RUNNING · 悬停查看结构", ...(D.demo || {}) };
+const LANGUAGE = D.language === "zh" ? "zh" : "en";
+const LANGUAGE_UI = LANGUAGE === "zh" ? {
+  assembly: "装配", exploded: "爆炸", demoStart: "▶ 演示", demoStop: "■ 停止演示", demoReset: "↺ 复位",
+  idleStatus: "就绪 · 悬停查看结构", runningStatus: "DEMO RUNNING · 悬停查看结构", all: "全部",
+  closeAria: "关闭零件说明", what: "它是什么？", role: "它有什么作用？", how: "它是如何工作的？", connections: "它连接了什么？", cycle: "它在整个工作流程中的位置？",
+} : {
+  assembly: "Assembly", exploded: "Exploded", demoStart: "▶ Demo", demoStop: "■ Stop demo", demoReset: "↺ Reset",
+  idleStatus: "Ready · hover to inspect a part", runningStatus: "DEMO RUNNING · hover to inspect a part", all: "All",
+  closeAria: "Close part explanation", what: "What is it?", role: "What does it do?", how: "How does it work?", connections: "What is it connected to?", cycle: "Where does it sit in the cycle?",
+};
+const UI = { ...LANGUAGE_UI, ...(D.ui || {}) };
+const partName = p => LANGUAGE === "zh" ? (p.zh || p.en || p.id) : (p.en || p.zh || p.id);
+const systemName = s => LANGUAGE === "zh" ? (s.zh || s.en || s.label || s.id) : (s.en || s.zh || s.label || s.id);
+const DEFAULT_FLOW_NOTE = D.flowNoteDefault || (LANGUAGE === "zh" ? "悬停查看零件；点击部件，说明会出现在结构旁边。" : "Hover to inspect a part; click it to read the explanation beside the structure.");
+const DEMO = { enabled: true, startId: "brew", resetId: "reset", startLabel: UI.demoStart, stopLabel: UI.demoStop, resetLabel: UI.demoReset, idleStatus: UI.idleStatus, runningStatus: UI.runningStatus, ...(D.demo || {}) };
 function parseViewBox(value) { const n = String(value || "").trim().split(/[\s,]+/).map(Number); return n.length === 4 && n.every(Number.isFinite) ? { x: n[0], y: n[1], w: n[2], h: n[3] } : null; }
 const svgMarkup = String(D.machineHtml || "").match(/<svg[^>]*\bviewBox="([^"]+)"/i);
 const VB_BASE = (D.viewBox && D.viewBox.base) || parseViewBox(svgMarkup && svgMarkup[1]) || { x: 0, y: 0, w: 860, h: 560 };
@@ -189,16 +202,16 @@ function renderInfoFloat(id) {
     return;
   }
   const p = PART_BY_ID[id];
-  const sys = p.systems.map(s => { const item = SYSTEMS.find(entry => entry.id === s); return item?.zh || item?.label || item?.en || s; }).join(" · ");
+  const sys = p.systems.map(s => { const item = SYSTEMS.find(entry => entry.id === s); return item ? systemName(item) : s; }).join(" · ");
   const connects = (p.connects || []).map(line => `<li>${line}</li>`).join("");
-  box.innerHTML = `<button class="info-close" type="button" aria-label="关闭零件说明">×</button>
+  box.innerHTML = `<button class="info-close" type="button" aria-label="${UI.closeAria}">×</button>
     <div class="part-meta"><span class="num">${p.number}</span><span>${sys}</span></div>
-    <h3>${p.zh}</h3><div class="en-name">${p.en.toUpperCase()}</div>
-    <div class="info-section"><h4>它是什么？<span>WHAT IS IT</span></h4><p>${p.what}</p></div>
-    <div class="info-section"><h4>它有什么作用？<span>ROLE</span></h4><p>${p.role}</p></div>
-    <div class="info-section"><h4>它是如何工作的？<span>HOW IT WORKS</span></h4><p>${p.how}</p></div>
-    <div class="info-section"><h4>它连接了什么？<span>CONNECTIONS</span></h4><ul>${connects}</ul></div>
-    <div class="info-section"><h4>它在整个工作流程中的位置？<span>IN THE CYCLE</span></h4><p>${p.when}</p></div>`;
+    <h3>${partName(p)}</h3><div class="en-name">${LANGUAGE === "zh" ? (p.en || "").toUpperCase() : ""}</div>
+    <div class="info-section"><h4>${UI.what}</h4><p>${p.what}</p></div>
+    <div class="info-section"><h4>${UI.role}</h4><p>${p.role}</p></div>
+    <div class="info-section"><h4>${UI.how}</h4><p>${p.how}</p></div>
+    <div class="info-section"><h4>${UI.connections}</h4><ul>${connects}</ul></div>
+    <div class="info-section"><h4>${UI.cycle}</h4><p>${p.when}</p></div>`;
   box.hidden = false;
 }
 
@@ -256,7 +269,7 @@ function setSystem(id, animate = true) {
 }
 function buildSystems() {
   const filter = document.querySelector(".system-filter");
-  filter.innerHTML = `<button class="system-chip active" data-system="all" type="button">${D.allLabel || "全部"}</button>` + SYSTEMS.map(system => `<button class="system-chip" data-system="${system.id}" type="button">${system.zh || system.label || system.en || system.id}</button>`).join("");
+  filter.innerHTML = `<button class="system-chip active" data-system="all" type="button">${D.allLabel || UI.all}</button>` + SYSTEMS.map(system => `<button class="system-chip" data-system="${system.id}" type="button">${systemName(system)}</button>`).join("");
   filter.querySelectorAll(".system-chip").forEach(button => button.addEventListener("click", () => setSystem(button.dataset.system, true)));
 }
 buildSystems();
@@ -356,7 +369,7 @@ function renderAnnotations(pointerEvent) {
   if (pointerEvent) { mx = pointerEvent.clientX + frame.getBoundingClientRect().left - cr.left; my = pointerEvent.clientY + frame.getBoundingClientRect().top - cr.top; }
   const anchor = boundaryPoint(box, { x: mx, y: my });
   const css = document.createElement("div"); css.className = "index-label"; css.dataset.part = hovered;
-  css.innerHTML = `<b>${part.number}</b><span>${part.zh}</span><em>${part.en}</em>`;
+  css.innerHTML = LANGUAGE === "zh" ? `<b>${part.number}</b><span>${part.zh}</span><em>${part.en}</em>` : `<b>${part.number}</b><em>${part.en || part.zh}</em>`;
   calloutLayer.appendChild(css);
   const lw = css.offsetWidth, lh = css.offsetHeight, gap = 46;
   let left = anchor.x + anchor.dx * gap, top = anchor.y + anchor.dy * gap - lh / 2;
@@ -412,12 +425,14 @@ function updateDemoHint(brewing) {
   const on = DEMO.enabled && (brewing !== undefined ? brewing : demoControlPhase() === "brewing");
   $("sideStatus").textContent = on ? DEMO.runningStatus : DEMO.idleStatus;
 }
+$("assemblyBtn").textContent = UI.assembly;
+$("explodedBtn").textContent = UI.exploded;
 if (DEMO.enabled) {
   $("demoBtn").textContent = DEMO.startLabel;
   $("resetDemo").textContent = DEMO.resetLabel;
   $("demoBtn").addEventListener("click", toggleDemo);
   $("resetDemo").addEventListener("click", resetDemoMachine);
-} else $("demoBlock").hidden = true;
+} else { $("demoBlock").hidden = true; $("sideStatus").textContent = UI.idleStatus; }
 infoFloat.addEventListener("click", event => { if (event.target.closest(".info-close")) clearSelection(); });
 window.addEventListener("resize", scheduleAnnotations);
 

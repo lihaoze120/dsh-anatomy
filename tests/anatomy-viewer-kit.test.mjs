@@ -66,13 +66,17 @@ test("builder works for a fresh configured output without duplicating viewer sou
   } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test("ESPRESSO LAB dogfoods the starter and no longer carries duplicate viewer source", () => {
-  const lab = process.env.ANATOMY_LAB_DIR;
-  if (!lab || !existsSync(lab)) return;
+test("ESPRESSO LAB ships as a self-contained English dogfood example", () => {
+  const lab = join(root, "examples", "espresso-lab");
+  assert.ok(existsSync(lab));
   const build = readFileSync(join(lab, "build.mjs"), "utf8");
   assert.ok(build.includes("buildAnatomyViewer") && build.includes("anatomy-viewer"));
   assert.ok(existsSync(join(lab, "anatomy.config.mjs")));
+  assert.ok(existsSync(join(lab, "src", "parts.en.js")));
+  assert.ok(readFileSync(join(lab, "anatomy.config.mjs"), "utf8").includes('language: "en"'));
+  assert.ok(readFileSync(join(lab, "anatomy.config.mjs"), "utf8").includes("parts.en.js"));
   for (const removed of ["src/app.js", "src/styles.css", "src/index.template.html"]) assert.ok(!existsSync(join(lab, removed)), `${removed} should not be duplicated`);
   const html = readFileSync(join(lab, "index.html"), "utf8");
   assert.ok(html.includes("window.__ANATOMY_VIEW__") && html.includes("ESPRESSO LAB"));
+  assert.ok(html.includes('"language":"en"') && html.includes("What is it?"));
 });

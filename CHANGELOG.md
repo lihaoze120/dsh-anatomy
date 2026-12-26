@@ -1,0 +1,33 @@
+# Changelog
+
+## v0.7.0 — The Espresso Lab release
+
+- **Bundled ESPRESSO LAB reference project** under `examples/espresso-lab/`: 16-part espresso machine, five systems, six-stage workflow, preserved brew-cycle model and English public copy.
+- **Live GitHub Pages demo** at <https://lihaoze120.github.io/dsh-anatomy/>.
+- **English-first public documentation**: rewritten README with hero animation, feature tour, gallery, architecture, installation, security model and verification summary; English Espresso Lab notes.
+- **Reusable viewer localization**: `language: "en" | "zh"`, customizable `ui` labels, localized hover names, system filters and explanation chrome.
+- **Demo polish**: English-looking reference screenshots, 12/12 browser checks, responsive mobile layout and opaque-sandbox bridge coverage.
+- **Repository polish**: GitHub Actions test matrix, changelog, extra repository topics and a GitHub Release with a downloadable installable package.
+
+## v0.6.0 — Inline preview
+
+- `anatomy_publish` emits `presentationMeta`.
+- DSH client registers a `tool.call.toolview` for `anatomy_publish`: scaled compact preview, Reset, Fullscreen, Esc/close, loading/error and legacy fallback.
+- Starter Kit `postMessage` bridge makes nested anatomy iframe fully interactive inside an opaque `sandbox="allow-scripts"` + CSP.
+- Static validator allows src-less self-contained iframe slots while continuing to reject external `src` frames, objects/embeds and network dependencies.
+- 37 Node tests, 22 browser checks across ESPRESSO LAB and the spring check valve.
+
+## v0.5.0 — Mechanical Anatomy Starter Kit
+
+- Reusable minimal mechanical-anatomy viewer: real SVG part groups, continuous explosion, system grouping, hover isolation, proximity-aware explanations and optional preserved demo.
+- ESPRESSO LAB and the spring check valve migrated to the kit.
+- Browser checker for isolated single-file artifacts.
+
+## v0.4.0 — Mechanical anatomy presentation layer
+
+- `ANATOMY-UI.md`, `anatomy-view` geometry helpers and the mechanical-anatomy presentation gate.
+- Upstream Anatomy skill and six-piece built-in gallery integrated with DSH.
+
+## v0.1.0 — Initial internal build
+
+- First DSH bundle: skill, publish tool, authenticated local library and native client panel.

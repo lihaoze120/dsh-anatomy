@@ -38,6 +38,8 @@ export const WORKFLOW = [{ label: "01 …", title: "…", parts: ["poppet"], pip
 
 - `explode` is an `[dx, dy]` vector in SVG user pixels.
 - `viewBox.base/expanded` controls camera expansion. Base defaults to the first `<svg viewBox>` in the child HTML; expanded defaults to a 32% margin. Set them explicitly when artifacts are published so standalone and embedded previews match.
+- `language` controls the viewer chrome and whether part names use `en` or `zh`. English is the default for new public projects; set `"zh"` to preserve the original Chinese labels. For localized prose, supply a parts module whose `what`/`role`/`how`/`connects`/`when` and workflow `label`/`title`/`text` are in that language. `examples/espresso-lab/src/parts.en.js` shows the pattern: import the geometry source and override only the copy.
+- `ui` can override any chrome string (`what`, `role`, `how`, `connections`, `cycle`, `assembly`, `exploded`, `all`, `demoStart`, ...).
 - `systems` drives the system filter; a part may belong to multiple systems.
 - `RELATIONS.parts` are dim-but-readable context parts; `RELATIONS.pipes` must match `[data-ana]` pipe ids and stay more legible.
 - Every PARTS id must exist as at least one `[data-ana="id"]` in the child SVG. Missing ids are not clickable/hoverable.
@@ -51,6 +53,8 @@ export default {
   brand: "CHECK VALVE",
   eyebrow: "INTERACTIVE MECHANICAL ANATOMY",
   subtitle: "弹簧止回阀 · 剖面结构解剖",
+  language: "en",                     // "en" (default) or "zh"; controls chrome + part names
+  // ui: { what: "What is it?", ... }, // optional label overrides
   machineTitle: "交互式弹簧止回阀剖面结构",
   loadingText: "LOADING VALVE ANATOMY…",
   flowNoteDefault: "悬停查看结构；点击零件，说明会出现在它旁边。",

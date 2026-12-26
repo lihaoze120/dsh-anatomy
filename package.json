@@ -1,9 +1,9 @@
 {
   "name": "@local/dsh-anatomy",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "Anatomy 工坊：在 DeepSeek Harness 里按 Anatomy 方法创作交互式等轴测原理图，浏览内置展廊，并把独立 HTML 成品收进个人作品库。",
+  "description": "Anatomy Workshop for DeepSeek Harness: interactive isometric explainers, a six-piece gallery, a mechanical-anatomy starter kit and inline interactive publishing.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -37,13 +37,15 @@
     "scripts",
     "tests",
     "skill",
+    "examples",
     "assets",
     "locale",
     "docs",
     "icon.svg",
     "README.md",
     "LICENSE",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
   ],
   "dsh": {
     "bundle": {

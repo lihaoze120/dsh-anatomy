@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,8 +17,8 @@
     <section class="side-block">
       <span class="kicker">VIEW</span>
       <div class="view-switch">
-        <button id="assemblyBtn" class="view-btn active" type="button">装配</button>
-        <button id="explodedBtn" class="view-btn" type="button">爆炸</button>
+        <button id="assemblyBtn" class="view-btn active" type="button">Assembly</button>
+        <button id="explodedBtn" class="view-btn" type="button">Exploded</button>
       </div>
       <label class="explode-range" for="explodeSlider">
         <span>ASSEMBLY</span><output id="explodeOut">0%</output><span>EXPLODED</span>
@@ -31,15 +31,15 @@
     </section>
     <section id="demoBlock" class="side-block actions">
       <span class="kicker">DEMO</span>
-      <button id="demoBtn" class="side-action" type="button">▶ 演示</button>
-      <button id="resetDemo" class="side-action muted" type="button">↺ 复位</button>
+      <button id="demoBtn" class="side-action" type="button">▶ Demo</button>
+      <button id="resetDemo" class="side-action muted" type="button">↺ Reset</button>
     </section>
     <section class="side-block flow">
       <span class="kicker">WORKFLOW</span>
       <div id="flowSteps" class="flow-list"></div>
       <p id="flowNote" class="flow-note">__FLOW_NOTE__</p>
     </section>
-    <div id="sideStatus" class="side-status">就绪 · 悬停查看结构</div>
+    <div id="sideStatus" class="side-status">Ready · hover to inspect a part</div>
   </aside>
   <main class="canvas-area">
     <div id="chamber" class="chamber">

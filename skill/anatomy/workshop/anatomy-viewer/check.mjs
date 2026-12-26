@@ -114,13 +114,13 @@ else {
       ["wait", 600],
       ["click", "#demoBtn"],
       ["wait", 1500],
-      ["eval", "JSON.stringify({phase:document.getElementById('machine').contentDocument.getElementById(window.__ANATOMY_VIEW__.demo.startId).dataset.phase,label:document.getElementById('demoBtn').textContent})"],
+      ["eval", "JSON.stringify({phase:document.getElementById('machine').contentDocument.getElementById(window.__ANATOMY_VIEW__.demo.startId).dataset.phase,label:document.getElementById('demoBtn').textContent,expectedStop:window.__ANATOMY_VIEW__.demo.stopLabel})"],
       ["click", "#resetDemo"],
       ["wait", 350],
-      ["eval", "JSON.stringify({phase:document.getElementById('machine').contentDocument.getElementById(window.__ANATOMY_VIEW__.demo.startId).dataset.phase,label:document.getElementById('demoBtn').textContent})"],
+      ["eval", "JSON.stringify({phase:document.getElementById('machine').contentDocument.getElementById(window.__ANATOMY_VIEW__.demo.startId).dataset.phase,label:document.getElementById('demoBtn').textContent,expectedStop:window.__ANATOMY_VIEW__.demo.stopLabel})"],
     ]);
     const demoEvals = demoOutput.split(/\r?\n/).filter(line => line.startsWith("eval: ")).map(line => { try { return JSON.parse(JSON.parse(line.slice(6))); } catch { return null; } }).filter(Boolean);
-    check("optional preserved demo starts from its button", demoEvals[0] && demoEvals[0].phase === "brewing" && demoEvals[0].label.includes("停止"), demoEvals[0]);
+    check("optional preserved demo starts from its button", demoEvals[0] && demoEvals[0].phase === "brewing" && demoEvals[0].label === demoEvals[0].expectedStop, demoEvals[0]);
     check("optional demo reset returns to idle", demoEvals[1] && demoEvals[1].phase === "idle", demoEvals[1]);
   }
 }
