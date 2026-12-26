@@ -251,6 +251,6 @@ See [docs/VERIFICATION.md](docs/VERIFICATION.md) for evidence and known gaps. Th
 
 ## Credits & license
 
-Created for DeepSeek Harness. Upstream Anatomy by Ryan / [@wheresryan22](https://github.com/wheresryan22/anatomy), MIT. Third-party and upstream notices are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [skill/anatomy/LICENSE](skill/anatomy/LICENSE).
+Created for DeepSeek Harness. Upstream Anatomy by Ryan / [@wheresryan22](https://github.com/wheresryan22/anatomy), MIT. The integration was built from the source archive `H:\项目库\anatomy.zip`, which is an archive of that upstream repository. Provenance, source SHA-256 and upstream notices are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [skill/anatomy/LICENSE](skill/anatomy/LICENSE).
 
 Original DSH integration, UI, mechanical starter, ESPRESSO LAB and documentation are released under the MIT License. See [LICENSE](LICENSE).

@@ -4,8 +4,8 @@
 
 This bundle includes the Anatomy skill, its kit, reference documents, checks, examples and preview artwork derived from those examples.
 
-- Upstream: Anatomy, by Ryan / [@wheresryan22](https://github.com/wheresryan22/anatomy)
-- Source supplied by the user: a local Anatomy source archive (path omitted)
+- Upstream repository: [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy), by Ryan / [@wheresryan22](https://github.com/wheresryan22)
+- Source archive supplied by the author for this integration: `H:\项目库\anatomy.zip` — an archive of the upstream repository above
 - Source SHA-256: `F69F665FE06A04CA033D70AB9C977CF5756836BC5F6571944E3B77CFAF2C2C5A`
 - License: MIT, Copyright (c) 2026 Ryan. The upstream license is retained at `skill/anatomy/LICENSE`.
 
