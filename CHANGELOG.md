@@ -1,9 +1,17 @@
 # Changelog
 
+## Unreleased — Interactive website
+
+- New bilingual (English / 中文) landing page at the GitHub Pages root, built around lines, dot-matrix drawing and interactive motion.
+- Hero espresso-machine illustration is generated from real isometric geometry, with a working exploded-view slider and hover isolation.
+- Live `anatomy_publish` tool-card showcase embeds the real ESPRESSO LAB artifact in a scaled sandbox, with reset and fullscreen dialog.
+- Demo moved to [`docs/demo/`](docs/demo/) so the landing page and interactive machine keep separate, permanent URLs.
+- Added a 3D artifact preview showcase, line-art gallery, security model, architecture/starter-kit section and install flow.
+
 ## v0.7.0 — The Espresso Lab release
 
 - **Bundled ESPRESSO LAB reference project** under `examples/espresso-lab/`: 16-part espresso machine, five systems, six-stage workflow, preserved brew-cycle model and English public copy.
-- **Live GitHub Pages demo** at <https://lihaoze120.github.io/dsh-anatomy/>.
+- **Live GitHub Pages demo** at <https://lihaoze120.github.io/dsh-anatomy/demo/>.
 - **English-first public documentation**: rewritten README with hero animation, feature tour, gallery, architecture, installation, security model and verification summary; English Espresso Lab notes.
 - **Reusable viewer localization**: `language: "en" | "zh"`, customizable `ui` labels, localized hover names, system filters and explanation chrome.
 - **Demo polish**: English-looking reference screenshots, 12/12 browser checks, responsive mobile layout and opaque-sandbox bridge coverage.

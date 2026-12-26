@@ -11,10 +11,10 @@ Turn an idea into a machine you can take apart by hand.
 [![Release](https://img.shields.io/github/v/release/lihaoze120/dsh-anatomy?style=for-the-badge&label=Release&logo=github)](https://github.com/lihaoze120/dsh-anatomy/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3%20rc-5b5bd6?style=for-the-badge)](https://github.com/deepseek-ai)
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-ESPRESSO_LAB-111827?style=for-the-badge&logo=githubpages&logoColor=white)](https://lihaoze120.github.io/dsh-anatomy/)
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-ESPRESSO_LAB-111827?style=for-the-badge&logo=githubpages&logoColor=white)](https://lihaoze120.github.io/dsh-anatomy/demo/)
 [![CI](https://github.com/lihaoze120/dsh-anatomy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lihaoze120/dsh-anatomy/actions/workflows/ci.yml)
 
-[Live demo](https://lihaoze120.github.io/dsh-anatomy/) · [Install](#installation) · [Espresso Lab](examples/espresso-lab/README.md) · [Latest release](https://github.com/lihaoze120/dsh-anatomy/releases/latest) · [Security](#security-model)
+[Live site](https://lihaoze120.github.io/dsh-anatomy/) · [Live demo](https://lihaoze120.github.io/dsh-anatomy/demo/) · [Install](#installation) · [Espresso Lab](examples/espresso-lab/README.md) · [Latest release](https://github.com/lihaoze120/dsh-anatomy/releases/latest) · [Security](#security-model)
 
 </div>
 
@@ -47,7 +47,7 @@ This is not a deck of static illustrations. Every precision part is a real SVG g
 
 ### 1. Open the live demo
 
-**[ESPRESSO LAB — launch the interactive machine →](https://lihaoze120.github.io/dsh-anatomy/)**
+**[ESPRESSO LAB — launch the interactive machine →](https://lihaoze120.github.io/dsh-anatomy/demo/)**
 
 The demo is a single self-contained HTML page served from `docs/`. Hover a part, click it, drag the explosion slider, switch to the **Thermal System**, or press **Brew cycle**. Everything runs locally in the browser.
 

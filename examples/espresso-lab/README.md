@@ -2,7 +2,7 @@
 
 **A working espresso machine you can take apart in the browser.**
 
-[Open the live demo](https://lihaoze120.github.io/dsh-anatomy/) · [Back to the repository](../../README.md)
+[Open the live demo](https://lihaoze120.github.io/dsh-anatomy/demo/) · [Back to the repository](../../README.md)
 
 ![ESPRESSO LAB in English](../../docs/assets/demo-selected.png)
 
