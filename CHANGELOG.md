@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.1 — DSH 0.4 compatibility
+
+- Updated `engines.dsh` from `^0.3.0-rc.5` to `^0.4.0-rc.1` so the local bundle activates on DeepSeek Harness Desktop 0.4.0-rc.1.
+- Re-verified the Host and unit suite on the DSH 0.4.0-rc.1 profile: 37 tests, 36 passing, 1 expected Windows symlink skip.
+- Refreshed release/download references to `dsh-anatomy-0.7.1.tgz`; no product behavior changed.
+
 ## Unreleased — Interactive website
 
 - New bilingual (English / 中文) landing page at the GitHub Pages root, built around lines, dot-matrix drawing and interactive motion.

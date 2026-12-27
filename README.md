@@ -165,9 +165,9 @@ More detail: [ANATOMY-UI.md](skill/anatomy/workshop/ANATOMY-UI.md) · [DSH integ
 
 ## Installation
 
-**Requirements:** DeepSeek Harness Desktop on `engines.dsh ^0.3.0-rc.5`; Node.js ≥ 20.10 for development and tests.
+**Requirements:** DeepSeek Harness Desktop on `engines.dsh ^0.4.0-rc.1`; Node.js ≥ 20.10 for development and tests. The v0.7.1 patch updates the DSH compatibility declaration; the Host and unit suite pass on DSH 0.4.0-rc.1. Earlier verification notes remain dated records of their builds.
 
-1. Download the latest `dsh-anatomy-0.7.0.tgz` from [Releases](https://github.com/lihaoze120/dsh-anatomy/releases/latest), or clone this repository.
+1. Download the latest `dsh-anatomy-0.7.1.tgz` from [Releases](https://github.com/lihaoze120/dsh-anatomy/releases/latest), or clone this repository.
 2. Install/enable the folder as a local bundle in DSH Desktop's plugin manager. The verified desktop-profile wiring is `"@local/dsh-anatomy": "link:<checkout path>"` in `package.json`; the package ships its own `cordis.patch.yml`.
 3. Reload the plugin or refresh the DSH page. The sidebar shows **Anatomy Workshop**, the skill catalog includes `anatomy`, and the agent can call `anatomy_publish`.
 

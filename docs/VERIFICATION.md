@@ -2,7 +2,7 @@
 
 This page summarizes the public evidence for the current release. The complete Chinese engineering log, including earlier design iterations, is archived in [VERIFICATION.zh-CN.md](VERIFICATION.zh-CN.md).
 
-## Current release — v0.7.0
+## Current release — v0.7.1
 
 ### Automated tests
 
@@ -37,7 +37,7 @@ The DSH gallery and inline tool card mount artifacts in `iframe sandbox="allow-s
 
 - `main` was pushed to `lihaoze120/dsh-anatomy`.
 - The v0.6.0 annotated tag and public Release were created through the GitHub API; the uploaded tarball and checksum sizes matched and the downloaded checksum matched the local value.
-- v0.7.0 is the current release target and includes the bundled ESPRESSO LAB example, English documentation, GitHub Pages demo, CI workflow and refreshed installable package.
+- v0.7.1 is the current patch release: it updates the DSH compatibility declaration to `^0.4.0-rc.1`, refreshes the tarball and keeps the v0.7.0 product surface unchanged. The Host and unit suite was re-run on DSH 0.4.0-rc.1 (37 tests, 36 pass, 1 skipped on Windows).
 
 ## Known boundaries
 
@@ -49,5 +49,6 @@ The DSH gallery and inline tool card mount artifacts in `iframe sandbox="allow-s
 
 ## Releases
 
+- [v0.7.1](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.7.1) — DSH 0.4 compatibility patch; no product behavior changes.
 - [v0.7.0](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.7.0) — English public release, bundled ESPRESSO LAB, live Pages demo and CI.
 - [v0.6.0](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.6.0) — inline preview, Starter Kit bridge, initial public repository.
