@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.8.0 — DSH 0.4.0-rc.2 compatibility
+
+- `engines.dsh` now targets the current DSH 0.4 line from `^0.4.0-rc.2`.
+- The `anatomy_publish` tool view follows the current `tool.call.toolview` `phase` / `block` owner contract: preparing and running calls show the running state, while results, errors and missing metadata render only from the `result` phase. Legacy calls without `phase` still fall back to `block.kind`.
+- Updated the client contract tests, README and verification notes for DeepSeek Harness `0.4.0-rc.2`; 38 tests, 37 passing, 1 expected Windows symlink skip.
+
 ## v0.7.1 — DSH 0.4 compatibility
 
 - Updated `engines.dsh` from `^0.3.0-rc.5` to `^0.4.0-rc.1` so the local bundle activates on DeepSeek Harness Desktop 0.4.0-rc.1.

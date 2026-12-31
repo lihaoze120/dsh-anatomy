@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-anatomy",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "Anatomy Workshop for DeepSeek Harness: interactive isometric explainers, a six-piece gallery, a mechanical-anatomy starter kit and inline interactive publishing.",
@@ -14,7 +14,7 @@
     "url": "https://github.com/lihaoze120/dsh-anatomy/issues"
   },
   "engines": {
-    "dsh": "^0.4.0-rc.1",
+    "dsh": "^0.4.0-rc.2",
     "node": ">=20.10"
   },
   "scripts": {

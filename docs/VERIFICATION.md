@@ -2,13 +2,19 @@
 
 This page summarizes the public evidence for the current release. The complete Chinese engineering log, including earlier design iterations, is archived in [VERIFICATION.zh-CN.md](VERIFICATION.zh-CN.md).
 
-## Current release — v0.7.1
+## Current release — v0.8.0
 
 ### Automated tests
 
-- `npm test`: **37 tests, 36 passing, 1 skipped** on Windows. The skipped test refuses symlink creation when the platform does not permit it; it is expected on this host.
+- `npm test`: **38 tests, 37 passing, 1 skipped** on Windows. The skipped test refuses symlink creation when the platform does not permit it; it is expected on this host.
 - The suite covers the local library, self-contained HTML validation, authenticated read routes, host activation, client slot registration, sandbox document helpers, mechanism contract, physics helpers, mechanism geometry and the reusable Anatomy Viewer kit.
 - CI mirrors the same suite on Ubuntu with Node 20 and Node 22.
+
+### DSH 0.4 compatibility
+
+- The package targets `engines.dsh ^0.4.0-rc.2`; its 38-test suite passes, and the client contract is checked against the installed DSH 0.4.0-rc.2 APIs.
+- The `anatomy_publish` tool view uses the current `tool.call.toolview` owner contract: `phase` (`preparing` / `start` / `result`) plus the stage-specific `block`. Result metadata, errors and legacy fallback are covered by `tests/client.test.mjs`.
+- Live inspection of the 0.4.0-rc.2 Desktop profile shows the `anatomy` sidebar-panel occupant, `main` panel occupant and `anatomy_publish` tool-view occupant active; the `anatomy` skill and `anatomy_publish` Host tool are mounted.
 
 ### Browser checks
 
@@ -37,7 +43,7 @@ The DSH gallery and inline tool card mount artifacts in `iframe sandbox="allow-s
 
 - `main` was pushed to `lihaoze120/dsh-anatomy`.
 - The v0.6.0 annotated tag and public Release were created through the GitHub API; the uploaded tarball and checksum sizes matched and the downloaded checksum matched the local value.
-- v0.7.1 is the current patch release: it updates the DSH compatibility declaration to `^0.4.0-rc.1`, refreshes the tarball and keeps the v0.7.0 product surface unchanged. The Host and unit suite was re-run on DSH 0.4.0-rc.1 (37 tests, 36 pass, 1 skipped on Windows).
+- v0.8.0 is the current release target: DSH 0.4 compatibility on top of the bundled ESPRESSO LAB example, English documentation, GitHub Pages demo, CI workflow and refreshed installable package.
 
 ## Known boundaries
 
@@ -49,6 +55,7 @@ The DSH gallery and inline tool card mount artifacts in `iframe sandbox="allow-s
 
 ## Releases
 
-- [v0.7.1](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.7.1) — DSH 0.4 compatibility patch; no product behavior changes.
+- v0.8.0 — DSH 0.4 compatibility release: targets `^0.4.0-rc.2`, updates the inline tool-view lifecycle contract and refreshes verification notes.
+- [v0.7.1](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.7.1) — DSH 0.4 compatibility patch on 0.4.0-rc.1.
 - [v0.7.0](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.7.0) — English public release, bundled ESPRESSO LAB, live Pages demo and CI.
 - [v0.6.0](https://github.com/lihaoze120/dsh-anatomy/releases/tag/v0.6.0) — inline preview, Starter Kit bridge, initial public repository.

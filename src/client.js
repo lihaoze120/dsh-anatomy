@@ -960,9 +960,12 @@ window.__ModuleLoader__.load({
       return h(React.Fragment, null, h('div', { style: anEmbedStyles.card, 'data-anatomy-toolview': callId }, header, body), modal)
     }
 
-    function AnatomyToolCard({ callId, block, t }) {
+    function AnatomyToolCard({ callId, phase, block, t }) {
       const tr = typeof t === 'function' ? t : key => key
-      if (!block || !('kind' in block)) return h('div', { style: anEmbedStyles.state }, h('span', null, tr('embed.running')))
+      // DSH 0.4 supplies an explicit phase and a stage-specific block. Fall back
+      // to the recorded result kind only for older callers that omit phase.
+      const isResult = phase === undefined ? Boolean(block && block.kind === 'tool-result') : phase === 'result'
+      if (!isResult || !block) return h('div', { style: anEmbedStyles.state }, h('span', null, tr('embed.running')))
       if (block.isError) return h('div', { style: anEmbedStyles.state, role: 'alert' }, h('span', null, `${tr('embed.failedTitle')}: ${anatomyFirstLine(block.content)}`))
       const meta = anatomyMetaFrom(block.meta)
       if (meta === undefined) return h('div', { style: anEmbedStyles.state }, h('span', null, tr('embed.missingMeta')))

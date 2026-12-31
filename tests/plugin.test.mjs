@@ -22,6 +22,16 @@ after(async () => {
   for (const dir of samples) await rm(dir, { recursive: true, force: true })
 })
 
+test('package manifest targets the current DSH 0.4 line and keeps the local bundle contract', async () => {
+  const pkg = JSON.parse(await readFile(path.join(rootDir, 'package.json'), 'utf8'))
+  assert.equal(pkg.name, '@local/dsh-anatomy')
+  assert.equal(pkg.version, '0.8.0')
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.2')
+  assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
+  assert.equal(pkg.dsh.client.platform, 'web')
+  assert.deepEqual(pkg.dsh.client.inject, ['@deepseek-ai/dsh-client-ui-layout', '@deepseek-ai/dsh-client-ui-sidebar', '@deepseek-ai/dsh-client-ui-theme'])
+})
+
 async function scratch(prefix = 'anatomy-plugin-test-') {
   const root = await mkdtemp(path.join(tmpdir(), prefix))
   samples.push(root)

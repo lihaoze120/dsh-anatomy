@@ -10,7 +10,7 @@ Turn an idea into a machine you can take apart by hand.
 
 [![Release](https://img.shields.io/github/v/release/lihaoze120/dsh-anatomy?style=for-the-badge&label=Release&logo=github)](https://github.com/lihaoze120/dsh-anatomy/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge)](LICENSE)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.3%20rc-5b5bd6?style=for-the-badge)](https://github.com/deepseek-ai)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.4.0--rc.2-5b5bd6?style=for-the-badge)](https://github.com/deepseek-ai)
 [![Live Demo](https://img.shields.io/badge/LIVE_DEMO-ESPRESSO_LAB-111827?style=for-the-badge&logo=netlify&logoColor=white)](https://soft-rugelach-810f9c.netlify.app/demo/)
 [![CI](https://github.com/lihaoze120/dsh-anatomy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/lihaoze120/dsh-anatomy/actions/workflows/ci.yml)
 
@@ -165,9 +165,9 @@ More detail: [ANATOMY-UI.md](skill/anatomy/workshop/ANATOMY-UI.md) · [DSH integ
 
 ## Installation
 
-**Requirements:** DeepSeek Harness Desktop on `engines.dsh ^0.4.0-rc.1`; Node.js ≥ 20.10 for development and tests. The v0.7.1 patch updates the DSH compatibility declaration; the Host and unit suite pass on DSH 0.4.0-rc.1. Earlier verification notes remain dated records of their builds.
+**Requirements:** DeepSeek Harness Desktop on `engines.dsh ^0.4.0-rc.2`; Node.js ≥ 20.10 for development and tests. The plugin's Host, unit and client-contract tests pass, and live inspection of the DSH 0.4.0-rc.2 desktop profile shows the Anatomy sidebar panel, main panel and inline tool view registered; the older verification notes remain dated records of earlier builds.
 
-1. Download the latest `dsh-anatomy-0.7.1.tgz` from [Releases](https://github.com/lihaoze120/dsh-anatomy/releases/latest), or clone this repository.
+1. Download the latest release tarball from [Releases](https://github.com/lihaoze120/dsh-anatomy/releases/latest), or clone this repository.
 2. Install/enable the folder as a local bundle in DSH Desktop's plugin manager. The verified desktop-profile wiring is `"@local/dsh-anatomy": "link:<checkout path>"` in `package.json`; the package ships its own `cordis.patch.yml`.
 3. Reload the plugin or refresh the DSH page. The sidebar shows **Anatomy Workshop**, the skill catalog includes `anatomy`, and the agent can call `anatomy_publish`.
 
@@ -179,7 +179,7 @@ There are no npm runtime dependencies. The package keeps the local-bundle name `
 npm test
 ```
 
-The suite covers the library, host activation and authenticated route, client slots and sandbox helpers, the mechanism contract, deterministic physics, geometry helpers and the Starter Kit. Current result: **37 tests, 36 passing, 1 skipped** (a symlink refusal test skipped on this Windows host). CI runs the same suite on Node 20 and 22.
+The suite covers the library, host activation and authenticated route, the DSH 0.4 tool-view phase contract, client slots and sandbox helpers, the mechanism contract, deterministic physics, geometry helpers and the Starter Kit. Current result: **38 tests, 37 passing, 1 skipped** (a symlink refusal test skipped on this Windows host). CI runs the same suite on Node 20 and 22.
 
 Run the reusable mechanical-anatomy checker against either bundled example:
 
@@ -242,7 +242,7 @@ See the [Starter Kit README](skill/anatomy/workshop/anatomy-viewer/README.md) fo
 Public evidence includes:
 
 - **22 browser assertions** from the kit checks: ESPRESSO LAB 12/12 and the spring check valve 10/10, repeated across standalone and opaque-sandbox paths.
-- **37 Node tests:** 36 passing on Windows and one platform skip.
+- **38 Node tests:** 37 passing on Windows and one platform skip.
 - Real DSH Slots inspection showing the `anatomy_publish` toolview occupant active.
 - Session records confirming the `presentationMeta` payload is persisted.
 - Browser checks for hover, click explanation placement, 100% exploded view with zero persistent labels, demo start/reset, 390px mobile overflow and clean console.
